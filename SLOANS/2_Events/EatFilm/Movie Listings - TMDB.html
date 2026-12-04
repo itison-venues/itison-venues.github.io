@@ -1,0 +1,463 @@
+<style>
+  .film-grid {
+    width: calc(100% - 80px);
+    max-width: 1260px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .film-card {
+    background: #fcf9f0;
+    border: 1px solid #ded5c2;
+    box-sizing: border-box;
+    padding: 30px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .film-card__inner {
+    display: flex;
+    gap: 26px;
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .film-card__poster {
+    flex: 0 0 265px;
+  }
+
+  .film-card__poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .film-card__poster img[hidden] {
+    display: none;
+  }
+
+  .film-card__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .film-card__content h3 {
+    margin: 0 0 18px;
+  }
+
+  .film-card__date,
+  .film-card__meta,
+  .film-card__desc {
+    margin: 0;
+  }
+
+  .film-card__meta {
+    margin-top: 6px;
+  }
+
+  .film-card__desc {
+    margin-top: 18px;
+  }
+
+  .film-card__action {
+    margin-top: auto;
+    padding-top: 30px;
+  }
+
+  .film-card__action > a {
+    display: inline-block;
+    min-width: 190px;
+    text-align: center;
+  }
+
+  .film-card__toggle {
+    display: none;
+  }
+
+  .film-credit {
+    max-width: 1260px;
+    width: calc(100% - 80px);
+    margin: 24px auto;
+    font-size: 11px;
+    opacity: 0.7;
+    text-align: center;
+  }
+
+  /* ==========================================
+     MOBILE
+     ========================================== */
+
+  @media (max-width: 900px) {
+
+    .film-grid {
+      width: calc(100% - 30px);
+      margin: 16px auto 0;
+      gap: 16px;
+    }
+
+    .film-card {
+      padding: 24px;
+    }
+
+    .film-card__poster {
+      display: none;
+    }
+
+    .film-card__inner {
+      display: block;
+      height: auto;
+    }
+
+    .film-card__content {
+      min-height: 0;
+    }
+
+    .film-card__content h3 {
+      margin-bottom: 12px;
+    }
+
+    .film-card__meta {
+      margin-top: 4px;
+    }
+
+    .film-card__toggle {
+      display: block;
+      margin-top: 18px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .film-card__toggle[hidden] {
+      display: none;
+    }
+
+    .film-card__toggle::after {
+      content: " +";
+    }
+
+    .film-card__toggle[aria-expanded="true"]::after {
+      content: " −";
+    }
+
+    .film-card__desc {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .film-card__desc.is-open {
+      display: block;
+    }
+
+    .film-card__action {
+      margin-top: 24px;
+      padding-top: 0;
+    }
+
+    .film-card__action > a {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+  }
+</style>
+
+<div class="film-grid" id="sloans-film-grid"></div>
+
+<noscript>
+  Please enable JavaScript to view our film listings.
+</noscript>
+
+<div class="film-credit">
+  This product uses the
+  <a href="https://www.themoviedb.org/">TMDB</a>
+  API but is not endorsed or certified by TMDB.
+</div>
+
+<script>
+(function () {
+
+
+  const films = [
+
+    /* JANUARY */
+
+    {
+      title: "How to Lose a Guy in 10 Days",
+      year: 2003,
+      date: "12th January",
+      booking: "/book-how-to-lose-a-guy-in-10-days-120127"
+    },
+
+    {
+      title: "The Notebook",
+      year: 2004,
+      date: "19th January",
+      booking: "/book-the-notebook-190127"
+    },
+
+    /* FEBRUARY */
+
+    {
+      title: "The Princess Diaries",
+      year: 2001,
+      date: "2nd February",
+      booking: "/book-the-princess-diaries-020227"
+    },
+
+    {
+      title: "Dirty Dancing",
+      year: 1987,
+      date: "9th February",
+      booking: "/book-dirty-dancing-090227"
+    },
+
+    {
+      title: "When Harry Met Sally",
+      year: 1989,
+      date: "16th February",
+      booking: "/book-when-harry-met-sally-160227"
+    },
+
+    {
+      title: "Clueless",
+      year: 1995,
+      date: "23rd February",
+      booking: "/book-clueless-230227"
+    }
+
+  ];
+
+  /* ==========================================
+     AUTOMATED MOVIE API
+     NO NEED TO EDIT BELOW THIS LINE
+     ========================================== */
+
+  const API_URL =
+    "https://sloans-movie-api.arryn-ross.workers.dev/movie";
+
+  const grid = document.getElementById("sloans-film-grid");
+
+  if (!grid) return;
+
+  grid.replaceChildren();
+
+  /* FORMAT FILM LENGTH */
+
+  function formatRuntime(minutes) {
+
+    if (!minutes || minutes <= 0) return "";
+
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    return [
+      hours ? hours + "h" : "",
+      mins ? mins + "m" : ""
+    ].filter(Boolean).join(" ");
+
+  }
+
+  /* CREATE FILM CARD */
+
+  function createFilmCard(film, index) {
+
+    const card = document.createElement("article");
+
+    card.className = "film-card";
+
+    card.innerHTML = `
+      <div class="film-card__inner">
+
+        <div class="film-card__poster">
+<img loading="eager" decoding="async" hidden>
+        </div>
+
+        <div class="film-card__content">
+
+          <p class="p-xlg FW900 black film-title"></p>
+
+          <p class="film-card__date FW600 black"></p>
+
+          <p class="film-card__meta FW600 gold"
+             aria-live="polite">
+            Loading film details...
+          </p>
+
+          <button
+            type="button"
+            class="film-card__toggle"
+            aria-expanded="false"
+            hidden>
+            View description
+          </button>
+
+          <p class="p-md black film-card__desc"></p>
+
+          <div class="film-card__action btn-wrapper btn-align-right">
+
+            <a class="center btn btn-primary-gold-dark btn-hover-sweep ext-link">
+              <span>Buy tickets</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    `;
+
+    /* ADD MANUAL FILM INFORMATION */
+
+    card.querySelector(".film-title").textContent =
+      film.title;
+
+    card.querySelector(".film-card__date").textContent =
+      film.date;
+
+    card.querySelector(".film-card__action a").href =
+      film.booking;
+
+    /* FILM CARD ELEMENTS */
+
+    const poster = card.querySelector(
+      ".film-card__poster img"
+    );
+
+    const meta = card.querySelector(
+      ".film-card__meta"
+    );
+
+    const description = card.querySelector(
+      ".film-card__desc"
+    );
+
+    const toggle = card.querySelector(
+      ".film-card__toggle"
+    );
+
+    poster.alt = film.title + " Movie Poster";
+
+    description.id = "sloans-film-description-" + index;
+
+    toggle.setAttribute(
+      "aria-controls",
+      description.id
+    );
+
+    /* MOBILE DESCRIPTION DROPDOWN */
+
+    toggle.addEventListener("click", function () {
+
+      const isOpen = description.classList.toggle(
+        "is-open"
+      );
+
+      toggle.setAttribute("aria-expanded", isOpen);
+
+      toggle.textContent = isOpen
+        ? "Hide description"
+        : "View description";
+
+    });
+
+    /* ADD CARD TO GRID */
+
+    grid.appendChild(card);
+
+    /* RETRIEVE MOVIE DATA */
+
+    const params = new URLSearchParams({
+      title: film.title,
+      year: String(film.year)
+    });
+
+    fetch(API_URL + "?" + params.toString())
+
+      .then(function (response) {
+
+        if (!response.ok) {
+          throw new Error("API error: " + response.status);
+        }
+
+        return response.json();
+
+      })
+
+      .then(function (movie) {
+
+
+
+/* MOVIE POSTER */
+
+if (movie.poster) {
+
+  poster.loading = "eager";
+  poster.hidden = false;
+
+  poster.addEventListener("error", function () {
+    console.error("Poster failed to load:", movie.poster);
+    poster.hidden = true;
+  });
+
+  poster.src = movie.poster;
+
+}
+
+        /* FILM LENGTH */
+
+        const runtime = formatRuntime(movie.runtime);
+
+        /* GENRES - FIRST TWO */
+
+        const genres = Array.isArray(movie.genres)
+          ? movie.genres.slice(0, 2).join(" / ")
+          : "";
+
+        /* COMBINE LENGTH AND GENRES */
+
+        meta.textContent = [runtime, genres]
+          .filter(Boolean)
+          .join("  •  ");
+
+        /* FILM DESCRIPTION */
+
+        description.textContent =
+          movie.description || "";
+
+        toggle.hidden = !movie.description;
+
+      })
+
+      .catch(function (error) {
+
+        console.error(
+          "Unable to load " + film.title,
+          error
+        );
+
+        meta.textContent =
+          "Film details currently unavailable.";
+
+        description.textContent = "";
+        toggle.hidden = true;
+
+      });
+
+  }
+
+  /* DISPLAY ALL FILMS IN LIST ORDER */
+
+  films.forEach(createFilmCard);
+
+})();
+</script>
