@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --red: #af2727;
+        --cream: #faf4dc;
+        --white: #ffffff;
+        --black: #1a1a1a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      .menu-container {
+        padding: 1rem;
+      }
+
+      .nav-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-buttons button {
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 3px;
+        font-size: 0.8em;
+        text-transform: uppercase;
+        font-weight: 800;
+        background-color: transparent;
+        color: var(--red);
+        border: 2px solid var(--red);
+        transition: all 0.2s ease;
+      }
+
+      .nav-buttons button.active {
+        background-color: var(--red);
+        color: var(--white);
+      }
+
+      .menu-section {
+        display: none;
+      }
+
+      .menu-section.active {
+        display: block;
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .section-header-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        border-bottom: 2px solid var(--red);
+        padding-bottom: 0.5rem;
+        margin-top: 4rem !important;
+      }
+
+      .section-header {
+        font-size: 1.5rem;
+        font-family: "Roboto Slab", serif;
+        font-weight: 800;
+        color: var(--red);
+        text-transform: uppercase;
+      }
+
+      .section-header-subtitle {
+        font-size: 0.8em;
+        text-transform: uppercase;
+        color: var(--red);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+
+      .menu-item {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: -25px;
+      }
+
+      .item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-weight: bold;
+        letter-spacing: 0.05em;
+        color: var(--black);
+        text-transform: uppercase;
+      }
+
+      .price {
+        font-weight: 400;
+      }
+
+      .item-details {
+        font-size: 0.8em;
+        margin-top: 0.25rem;
+        line-height: 1.5em;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        color: var(--black);
+      }
+
+      .red-highlight {
+        color: var(--red);
+        font-weight: 800;
+        font-size: 0.93em;
+      }
+
+      .dietary {
+        font-size: 0.9em;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: var(--red);
+      }
+
+      @media (min-width: 768px) {
+        .section-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .section-header-row {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: flex-end;
+          grid-column: span 3;
+        }
+      }
+
+      .macfeast {
+        border: 3px dotted var(--red);
+        padding: 2em;
+      }
+
+      /* call out boxes */
+      .menu-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .menu-list li {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+        border-bottom: 1px solid #ddd; /* optional line between items */
+      }
+
+      .item {
+        text-align: left;
+      }
+
+      .price {
+        text-align: right;
+        white-space: nowrap; /* keeps price on one line */
+      }
+
+      @media screen and (orientation: landscape) and (max-height: 500px) {
+        .section-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        .section-header-row {
+          flex-direction: column;
+          align-items: flex-start;
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="menu-container">
+      <div class="nav-buttons">
+        <button onclick="showSection('deals')">Student Deals</button>
+        <button onclick="showSection('cocktails')" class="active">
+          Cocktails
+        </button>
+        <button onclick="showSection('beer')">Beer</button>
+        <button onclick="showSection('spirits')">SPIRITS</button>
+        <button onclick="showSection('shots')">SHOTS</button>
+        <button onclick="showSection('low-no')">LOW & NO</button>
+      </div>
+
+      <!------------STUDENT DEALS------------>
+      <div id="deals" class="menu-section">
+        <!--STUDENT DEALS-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">Student Deals</div>
+            <div class="section-header-subtitle">
+              AVailable monday - Thursday
+              <br>20% off Food Bill with Valid Student ID
+            </div>
+          </div>
+
+          <!--AMSTEL-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>AMSTEL</span>
+              <span class="price">£4.20</span>
+            </div>
+            <!-- <div class="item-details"></div> -->
+          </div>
+
+          <!--CRUZCAMPO-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>CRUZCAMPO</span>
+              <span class="price">£4.20</span>
+            </div>
+            <!-- <div class="item-details"></div> -->
+          </div>
+
+          <!--TEQUILA-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>TEQUILA</span>
+              <span class="price">£3.00</span>
+            </div>
+            <!-- <div class="item-details"></div> -->
+          </div>
+
+          <!--HOUSE SPIRITS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>House Spirits</span>
+              <span class="price">£3.75</span>
+            </div>
+            <!-- <div class="item-details"></div> -->
+          </div>
+
+          <!--SELECTED COCKTAILS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>SELECTED COCKTAILS</span>
+              <span class="price">£7.50</span>
+            </div>
+            <div class="item-details">
+              Cotton Eye Joe, Daiquiri, Gunslinger, Honey Margarita, Hubba
+              Bubba, Maggies Moonshine, Margarita, Mojito, Old Fashioned, Whisky
+              Sour
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!------------COCKTAILS------------>
+      <div id="cocktails" class="menu-section active">
+        <!--STAPLES-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">STAPLES</div>
+            <div class="section-header-subtitle"></div>
+          </div>
+
+          <!--MAGGIES' MOONSHINE-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>MAGGIE'S MOONSHINE</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Smirnoff Miami Peach, Malibu Coconut Rum, Mango, Lime, Lemonade
+              <!-- <br /><span class="red-highlight"
+                >
+              </span> -->
+            </div>
+          </div>
+
+          <!--THE GUNSLINGER-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>THE GUNSLINGER</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Morgan’s Tiki Rum, Triple Sec, Lime, Almond Orgeat, Pineapple,
+              Gomme
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--RODEO STAR-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>RODEO STAR</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Gordon’s Lemon Gin, Triple Sec, Passionfruit, Lime, Pineapple,
+              Vanilla Syrup
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--COTTON EYE JOE-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>COTTON EYE JOE</span>
+              <span class="price">£10.75 </span>
+            </div>
+            <div class="item-details">
+              Smirnoff Vanilla, Monin Candy Floss Syrup, Cranberry, Lemon, Candy
+              Floss
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--HUBBA BUBBA-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>HUBBA BUBBA</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Raspberry Crush Smirnoff, Monin Bubblegum Syrup, Blue Curaçao,
+              Lemon, Lemonade, Bubblegum Bottles
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--HOT HONEY-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>HOT HONEY</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Jalapeno infused El Jimador Tequila, Triple Sec, Lime, Honey
+              Syrup, Chilli Flake Rim
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--SOUTHERN BELLE-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>SOUTHERN BELLE</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Smirnoff Cherry, Southern Comfort, Triple Sec, El Jimador Tequila,
+              Peach, Lemonade
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--REVIVAL-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>REVIVAL</span>
+              <span class="price">£10.75</span>
+            </div>
+            <div class="item-details">
+              Baileys Irish Cream, Kahlua, Milk, Butterscotch
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--TENNESSEE WHISKEY-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>TENNESSEE WHISKEY</span>
+              <span class="price">£12.00</span>
+            </div>
+            <div class="item-details">
+              Traveller, Mint, Honey, Lime, Ginger Ale
+              <br /><span class="red-highlight"
+                >MADE WITH CHRIS STAPLETON'S AWARD WINNING 'TRAVELLER' WHISKEY
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!--HALL OF FAME-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">HALL OF FAME</div>
+          </div>
+
+          <!--MARGARITA-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>MARGARITA</span>
+              <span class="price">£10.50</span>
+            </div>
+            <div class="item-details">
+              El Jimador Blanco, Triple Sec, Lime, Gomme
+              <br /><span class="red-highlight"
+                >CHOOSE FROM: CLASSIC / MANGO / PASSIONFRUIT / STRAWBERRY
+              </span>
+            </div>
+          </div>
+
+          <!--DAQUIRI-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>DAQUIRI</span>
+              <span class="price">£10.50</span>
+            </div>
+            <div class="item-details">
+              Captain Morgan's Blanco, Lime, Gomme
+              <br /><span class="red-highlight"
+                >CHOOSE FROM: CLASSIC / MANGO / PASSIONFRUIT / STRAWBERRY
+              </span>
+            </div>
+          </div>
+
+          <!--MOJITO-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>MOJITO</span>
+              <span class="price">£10.50</span>
+            </div>
+            <div class="item-details">
+              Captain Morgans Blanco, Lime, Gomme, Mint, Soda
+              <br /><span class="red-highlight"
+                >CHOOSE FROM: CLASSIC / MANGO / PASSIONFRUIT / STRAWBERRY
+              </span>
+            </div>
+          </div>
+
+          <!--OLD FASHIONED-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>OLD FASHIONED</span>
+              <span class="price">£10.50</span>
+            </div>
+            <div class="item-details">
+              Jim Beam, Gomme, Bitters
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--WHISKEY SOUR-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>WHISKEY SOUR</span>
+              <span class="price">£10.50</span>
+            </div>
+            <div class="item-details">
+              Jim Beam, Aquafaba, Lemon, Gomme, Bitters
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+
+          <!--SPRITZ-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>SPRITZ</span>
+              <span class="price">£12.00</span>
+            </div>
+            <div class="item-details">
+              <!-- El Jimador Blanco, Triple Sec, Lime, Gomme -->
+              <br /><span class="red-highlight"
+                >CHOOSE FROM: HUGO / APEROL / LIMONCELLO
+              </span>
+            </div>
+          </div>
+
+          <!--VENOM-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>VENOM</span>
+              <span class="price">£14.00</span>
+            </div>
+            <div class="item-details">
+              Smirnoff, Southern Comfort, Blue WKD, Orange Juice
+              <!-- <br /><span class="red-highlight"
+                >CHOOSE FROM: OG / STRAWBERRY / MANGO
+              </span> -->
+            </div>
+          </div>
+        </div>
+
+        <!--DRAUGHT COCKTAILS-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">DRAUGHT COCKTAILS</div>
+          </div>
+
+          <!--CAPTAIN MORGAN'S STRAWBERRY DAIQUIRI-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>CAPTAIN MORGAN'S STRAWBERRY DAIQUIRI</span>
+              <span class="price">£10.00</span>
+            </div>
+          </div>
+
+          <!--SMIRNOFF PASSIONFRUIT MARTINI-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>SMIRNOFF PASSIONFRUIT MARTINI</span>
+              <span class="price">£10.00</span>
+            </div>
+          </div>
+
+          <!--SMIRNOFF ESPRESSO MARTINI-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>SMIRNOFF ESPRESSO MARTINI</span>
+              <span class="price">£10.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!--DRINKIN' BUDDIES-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">DRINKIN' BUDDIES</div>
+            <div class="section-header-subtitle">Sharers for 2-4 people</div>
+          </div>
+
+          <!--LET'S GO GIRLS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>LET'S GO GIRLS!</span>
+              <span class="price">£31.50</span>
+            </div>
+            <div class="item-details">
+              Aperol, Peach, Prosecco, Soda
+              <!-- <br /><span class="red-highlight"
+                >
+              </span> -->
+            </div>
+          </div>
+
+          <!--HONKY TONK HIGHWAY-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>HONKY TONK HIGHWAY</span>
+              <span class="price">£31.50</span>
+            </div>
+            <div class="item-details">
+              Tanqueray Seville Gin, Malibu Coconut Rum, Passionfruit, Vanilla Syrup, Lemonade
+              <!-- <br /><span class="red-highlight"
+                >
+              </span> -->
+            </div>
+          </div>
+
+          <!--COTTON EYE JOE SHARING JUG-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>COTTON EYE JOE SHARING JUG</span>
+              <span class="price">£31.50</span>
+            </div>
+            <div class="item-details">
+              Smirnoff Vanilla, Candy Floss Syrup, Cranberry, Lemonade, Candy Floss
+              <!-- <br /><span class="red-highlight"
+                >
+              </span> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!------------BEERS------------>
+      <div id="beer" class="menu-section">
+        <!--ON TAP-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">ON TAP</div>
+            <div class="section-header-subtitle">HALF PINT / PINT ]</div>
+          </div>
+
+          <!--BIRRA MORETTI-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BIRRA MORETTI</span>
+              <span class="price">£3.25 / £6.50</span>
+            </div>
+            <div class="item-details">4.6%</div>
+          </div>
+
+          <!--AMSTEL BIER-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>AMSTEL BIER</span>
+              <span class="price">£3.15 / £6.25</span>
+            </div>
+            <div class="item-details">4.1%</div>
+          </div>
+
+          <!--HEINEKEN-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>HEINEKEN</span>
+              <span class="price">£3.25 / £6.50</span>
+            </div>
+            <div class="item-details">4%</div>
+          </div>
+
+          <!--PABST BLUE RIBBON-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>PABST BLUE RIBBON</span>
+              <span class="price">£3.40 / £6.75</span>
+            </div>
+            <div class="item-details">4.7%</div>
+          </div>
+
+          <!--BUD LIGHT-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BUD LIGHT</span>
+              <span class="price">£3.00 / £6.00</span>
+            </div>
+            <div class="item-details">3.5%</div>
+          </div>
+
+          <!--CRUZ CAMPO-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>CRUZ CAMPO</span>
+              <span class="price">£3.25 / £6.50</span>
+            </div>
+            <div class="item-details">4.4%</div>
+          </div>
+
+          <!--FOSTERS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>FOSTERS</span>
+              <span class="price">£2.90 / £5.75</span>
+            </div>
+            <div class="item-details">3.7%</div>
+          </div>
+
+          <!--NECK OIL-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>NECK OIL</span>
+              <span class="price">£3.90 / £7.75</span>
+            </div>
+            <div class="item-details">4.3%</div>
+          </div>
+
+          <!--GUINNESS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>GUINNESS</span>
+              <span class="price">£3.25 / £6.50</span>
+            </div>
+            <div class="item-details">4.2%</div>
+          </div>
+
+          <!--STRONGBOW-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>STRONGBOW</span>
+              <span class="price">£3.15 / £6.25</span>
+            </div>
+            <div class="item-details">4.5%</div>
+          </div>
+
+          <!--STRONGBOW DARK FRUITS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>STRONGBOW DARK FRUITS</span>
+              <span class="price">£3.15 / £6.25</span>
+            </div>
+            <div class="item-details">4%</div>
+          </div>
+
+          <!--ST MUNGO-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>ST MUNGO</span>
+              <span class="price">£3.25 / £6.50</span>
+            </div>
+            <div class="item-details">4.9%</div>
+          </div>
+        </div>
+
+        <!--AMERICAN BEERS & MORE-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">AMERICAN BEERS & MORE</div>
+          </div>
+
+          <!--BUDWEISER-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BUDWEISER</span>
+              <span class="price">£5.50</span>
+            </div>
+          </div>
+
+          <!--CORONA-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>CORONA</span>
+              <span class="price">£5.50</span>
+            </div>
+          </div>
+
+          <!--PERONI-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span
+                >PERONI
+                <span class="dietary">[GF]</span>
+              </span>
+              <span class="price">£5.40</span>
+            </div>
+          </div>
+
+          <!--DESPERADOS-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>DESPERADOS</span>
+              <span class="price">£5.80</span>
+            </div>
+          </div>
+
+          <!--BLUE MOON-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BLUE MOON</span>
+              <span class="price">£6.60</span>
+            </div>
+          </div>
+
+          <!--PABST BLUE RIBBON-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>PABST BLUE RIBBON</span>
+              <span class="price">£6.60</span>
+            </div>
+          </div>
+
+          <!--BROOKLYN LAGER-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BROOKLYN LAGER</span>
+              <span class="price">£6.90</span>
+            </div>
+          </div>
+
+          <!--WHITE CLAW SELTZER-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>WHITE CLAW SELTZER</span>
+              <span class="price">£6.50</span>
+            </div>
+            <div class="item-details">
+              <ul>
+                <li>Black Cherry</li>
+                <li>Raspberry</li>
+                <li>Mango</li>
+              </ul>
+            </div>
+          </div>
+
+          <!--OLD MOUT CIDER-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>OLD MOUT CIDER</span>
+              <span class="price">£6.75</span>
+            </div>
+            <div class="item-details">
+              <ul>
+                <li>Cherries & Berries</li>
+                <li>Mango & Passionfruit</li>
+                <li>Pineapple & Raspberry</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ----------SPIRITS----------
+      <div id="spirits" class="menu-section">
+        <!--BOURBONS
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">BOURBONS</div>
+            <!--<div class="section-header-subtitle"></div>
+          </div>
+
+          <!--JACK DANIELS
+          <div class="menu-item">
+            <div class="item-row">
+              <span>JACK DANIELS</span>
+              <span class="price">£6.00</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--JACK DANIEL'S
+          <div class="menu-item">
+            <div class="item-row">
+              <span>JACK DANIELS</span>
+              <span class="price">£6.25</span>
+            </div>
+            <div class="item-details">[ Fire / Honey / Apple ]</div>
+          </div>
+
+          <!--BULLEIT
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BULLEIT</span>
+              <span class="price">£6.10</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--BUFFALO TRACE
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BUFFALO TRACE</span>
+              <span class="price">£6.10</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--WILD TURKEY 81
+          <div class="menu-item">
+            <div class="item-row">
+              <span>WILD TURKEY 81</span>
+              <span class="price">£6.10</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--WOODFORD RESERVE
+          <div class="menu-item">
+            <div class="item-row">
+              <span>WOODFORD RESERVE</span>
+              <span class="price">£6.10</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--JIM BEAM WHITE LABEL
+          <div class="menu-item">
+            <div class="item-row">
+              <span>JIM BEAM WHITE LABEL</span>
+              <span class="price">£6.25</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--JIM BEAM BLACK CHERRY
+          <div class="menu-item">
+            <div class="item-row">
+              <span>JIM BEAM BLACK CHERRY</span>
+              <span class="price">£6.30</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+
+          <!--MAKER'S MARK
+          <div class="menu-item">
+            <div class="item-row">
+              <span>MAKER'S MARK</span>
+              <span class="price">£7.10</span>
+            </div>
+            <!--<div class="item-details">
+                    </div>
+          </div>
+        </div>
+      </div> -->
+
+      <!------------SHOTS------------>
+      <div id="shots" class="menu-section">
+        <!--SHOTS-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">SHOTS</div>
+            <!--<div class="section-header-subtitle"></div>-->
+          </div>
+
+          <!--GEORGIA PEACHES-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>GEORGIA PEACHES</span>
+              <span class="price">£4.50</span>
+            </div>
+            <div class="item-details">Peach Schnapps & Grenadine</div>
+          </div>
+
+          <!--BLUE JEAN BABY-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BLUE JEAN BABY</span>
+              <span class="price">£4.50</span>
+            </div>
+            <div class="item-details">Malibu & Blue Curacao</div>
+          </div>
+
+          <!--RATTLESNAKE-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>RATTLESNAKE</span>
+              <span class="price">£4.50</span>
+            </div>
+            <div class="item-details">Tabasco, Jägermeister & Jack Daniels</div>
+          </div>
+
+          <!--ROWDY COWBOY-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>ROWDY COWBOY</span>
+              <span class="price">£4.50</span>
+            </div>
+            <div class="item-details">Butterscotch Schnapps & Baileys</div>
+          </div>
+
+          <!--1, 2, MANY-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>1, 2, MANY</span>
+              <span class="price">£4.50</span>
+            </div>
+            <div class="item-details">Chambord & Kahlua</div>
+          </div>
+
+          <!--PICKLEBACK-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>PICKLEBACK</span>
+              <span class="price">£4.50</span>
+            </div>
+            <div class="item-details">Jim Beam & Pickle Juice chaser</div>
+          </div>
+        </div>
+      </div>
+
+      <!------------LOW & NO------------>
+      <div id="low-no" class="menu-section">
+        <!--DESIGNATED RIDERS-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">DESIGNATED RIDERS</div>
+            <!--<div class="section-header-subtitle"></div>-->
+          </div>
+
+          <!--HIGH NOON-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>HIGH NOON</span>
+              <span class="price">£5.00</span>
+            </div>
+            <div class="item-details">
+              Pineapple, Peach, Almond Orgeat, Lime
+            </div>
+          </div>
+
+          <!--REIN IT IN-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>REIN IT IN</span>
+              <span class="price">£7.00</span>
+            </div>
+            <div class="item-details">
+              Rhubarb & Ginger 0% Gin, Honey, Lime, Ginger Ale
+            </div>
+          </div>
+
+          <!--CHECK YES OR NO-JITO-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>CHECK YES OR NO-JITO</span>
+              <span class="price">£7.00</span>
+            </div>
+            <div class="item-details">
+              Morgan’s Spiced 0% Rum, Apple, Lime, Mint, Gomme, Soda
+            </div>
+          </div>
+
+          <!--XXX'S & OOO'S-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>XXX'S & OOO'S</span>
+              <span class="price">£7.00</span>
+            </div>
+            <div class="item-details">
+              Tanqueray Seville 0% Gin, Mango, Orange, Gomme, Soda
+            </div>
+          </div>
+        </div>
+
+        <!--LOW & NO-->
+        <div class="section-grid">
+          <div class="section-header-row">
+            <div class="section-header">LOW & NO</div>
+            <!--<div class="section-header-subtitle"></div>-->
+          </div>
+
+          <!--OLD MOUT CIDER 0%-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>OLD MOUT CIDER 0%</span>
+              <span class="price">£5.50</span>
+            </div>
+            <div class="item-details">Cherries & Berries</div>
+          </div>
+
+          <!--BEAVERTOWN LAZERCRUSH IPA-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>BEAVERTOWN LAZERCRUSH IPA</span>
+              <span class="price">£5.00</span>
+            </div>
+            <!-- <div class="item-details">With Dash</div> -->
+          </div>
+
+          <!--HEINEKEN 0%-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>HEINEKEN 0%</span>
+              <span class="price">£5.25</span>
+            </div>
+            <!-- <div class="item-details">With Dash</div> -->
+          </div>
+
+          <!--GUINNESS 0%-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>GUINNESS 0%</span>
+              <span class="price">£5.50</span>
+            </div>
+            <!-- <div class="item-details">With Dash</div> -->
+          </div>
+
+          <!--GORDON'S 0%-->
+          <div class="menu-item">
+            <div class="item-row">
+              <span>GORDON'S 0%</span>
+              <span class="price">£5.00</span>
+            </div>
+            <div class="item-details">With Dash</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showSection(sectionId, updateUrl = true) {
+        const section = document.getElementById(sectionId);
+
+        // Fall back if the section doesn't exist
+        if (!section) return;
+
+        // Hide all sections
+        document.querySelectorAll(".menu-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        // Show selected section
+        section.classList.add("active");
+
+        // Update active button
+        document.querySelectorAll(".nav-buttons button").forEach((btn) => {
+          btn.classList.remove("active");
+
+          if (btn.getAttribute("onclick")?.includes(sectionId)) {
+            btn.classList.add("active");
+          }
+        });
+
+        // Update URL
+        if (updateUrl) {
+          history.pushState(null, "", "#" + sectionId);
+        }
+      }
+
+      function loadSectionFromUrl() {
+        const sectionId = window.location.hash.substring(1);
+
+        if (sectionId && document.getElementById(sectionId)) {
+          showSection(sectionId, false);
+        }
+      }
+
+      // Load the correct section when visiting a URL like #deals
+      document.addEventListener("DOMContentLoaded", loadSectionFromUrl);
+
+      // Makes browser back/forward buttons work too
+      window.addEventListener("hashchange", loadSectionFromUrl);
+    </script>
+  </body>
+</html>
