@@ -1,0 +1,615 @@
+
+<style>
+  /* =====================================
+     UPCOMING GIGS WIDGET
+     All styles scoped to this widget
+  ===================================== */
+
+  .upcoming-gigs {
+    --gig-cream: #faf3db;
+    --gig-red: #a5222b;
+
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 40px;
+    width: 100%;
+    color: var(--gig-cream);
+    grid-auto-rows: 1fr;
+  }
+
+  .upcoming-gigs * {
+    box-sizing: border-box;
+  }
+
+  /* Individual event card */
+
+  .upcoming-gigs .gig-card {
+    grid-column: span var(--gig-span, 3);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 20px;
+    border-left: 2px solid var(--gig-cream);
+  }
+
+  .upcoming-gigs .gig-card.row-end {
+    border-right: 2px solid var(--gig-cream);
+  }
+
+  /* Event image */
+
+.upcoming-gigs .gig-image {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 24vw, 450px);
+  object-fit: cover;
+  object-position: center;
+  margin-bottom: 32px;
+}
+
+  /* Event information */
+
+  .upcoming-gigs .gig-info {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+  }
+
+  /* Date */
+
+  .upcoming-gigs .gig-date {
+    flex-shrink: 0;
+    padding-right: 18px;
+    text-align: center;
+  }
+
+  .upcoming-gigs .gig-day {
+    display: block;
+    font-size: clamp(38px, 3.2vw, 60px);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .upcoming-gigs .gig-month {
+    display: block;
+    margin-top: 8px;
+    font-size: 26px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Event details */
+
+  .upcoming-gigs .gig-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    border-left: 2px solid var(--gig-cream);
+  }
+
+  .upcoming-gigs .gig-title {
+    color: var(--gig-cream);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 2.5vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 6px 0 20px;
+    padding: 0 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .upcoming-gigs .gig-meta {
+    color: var(--gig-cream);
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 25px;
+    padding: 0 15px;
+  }
+
+  /* Ticket button */
+
+  .upcoming-gigs .gig-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    margin-top: auto;
+    padding: 16px 40px;
+    background: var(--gig-cream);
+    color: var(--gig-red);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+  }
+
+  .upcoming-gigs .gig-button:hover {
+    background: var(--gig-red);
+    color: var(--gig-cream);
+  }
+
+  .upcoming-gigs .gig-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+
+  .upcoming-gigs .gig-button svg {
+    position: absolute;
+    right: 20px;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Mobile adjustments */
+
+  @media (max-width: 600px) {
+    .upcoming-gigs {
+      row-gap: 32px;
+    }
+
+    .upcoming-gigs .gig-card {
+      padding: 0 15px;
+    }
+
+    .upcoming-gigs .gig-image {
+      margin-bottom: 24px;
+    }
+
+    .upcoming-gigs .gig-title {
+      font-size: 32px;
+    }
+
+    .upcoming-gigs .gig-day {
+      font-size: 46px;
+    }
+
+    .upcoming-gigs .gig-month {
+      font-size: 22px;
+    }
+  }
+</style>
+
+
+<div class="upcoming-gigs">
+
+  <!-- =========================
+       GIG 01
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 1"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">10</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 1</h3>
+        <p class="gig-meta">19:00 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 02
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 2"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">12</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 2</h3>
+        <p class="gig-meta">19:30 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 03
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 3"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">14</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 3</h3>
+        <p class="gig-meta">20:00 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 04
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 4"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">16</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 4</h3>
+        <p class="gig-meta">19:00 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 05
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 5"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">18</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 5</h3>
+        <p class="gig-meta">19:30 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 06
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 6"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">20</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 6</h3>
+        <p class="gig-meta">20:00 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 07
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 7"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">22</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 7</h3>
+        <p class="gig-meta">19:00 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- =========================
+       GIG 08
+  ========================== -->
+
+  <article class="gig-card">
+
+    <img
+      class="gig-image"
+      src="https://images.squarespace-cdn.com/content/58f7443403596edd09d4e1e7/3c91c94f-9931-48e1-aea2-a77b6c97c546/DSC07334+%281%29.jpg?content-type=image%2Fjpeg"
+      alt="Event 8"
+      loading="lazy"
+    >
+
+    <div class="gig-info">
+
+      <div class="gig-date">
+        <span class="gig-day">24</span>
+        <span class="gig-month">NOV</span>
+      </div>
+
+      <div class="gig-details">
+        <h3 class="gig-title">Event Name 8</h3>
+        <p class="gig-meta">19:30 | 18+</p>
+
+        <a class="gig-button"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          Buy Tickets
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 5H19V11"/>
+            <path d="M19 5L10 14"/>
+            <path d="M19 13V19H5V5H11"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+</div>
+
+
+<script>
+(function () {
+
+  function initialiseGigGrids() {
+
+    document.querySelectorAll('.upcoming-gigs').forEach(grid => {
+
+      if (grid.dataset.initialised === 'true') return;
+      grid.dataset.initialised = 'true';
+
+      function balanceGrid() {
+
+        const cards = Array.from(grid.children).filter(card =>
+          card.classList.contains('gig-card') &&
+          !card.hidden &&
+          getComputedStyle(card).display !== 'none'
+        );
+
+        const total = cards.length;
+        const width = grid.clientWidth;
+
+        if (!total || !width) return;
+
+        // Maximum columns based on widget width
+
+        let maxColumns;
+
+        if (width >= 1200) {
+          maxColumns = 4;
+        } else if (width >= 900) {
+          maxColumns = 3;
+        } else if (width >= 600) {
+          maxColumns = 2;
+        } else {
+          maxColumns = 1;
+        }
+
+        // Balance cards evenly across rows
+
+        const rowCount = Math.ceil(total / maxColumns);
+        const baseCount = Math.floor(total / rowCount);
+        const extraCards = total % rowCount;
+
+        let index = 0;
+
+        for (let row = 0; row < rowCount; row++) {
+
+          const cardsInRow =
+            baseCount + (row < extraCards ? 1 : 0);
+
+          const span = 12 / cardsInRow;
+
+          for (let col = 0; col < cardsInRow; col++) {
+
+            const card = cards[index++];
+
+            card.style.setProperty('--gig-span', span);
+
+            card.classList.toggle(
+              'row-end',
+              col === cardsInRow - 1
+            );
+
+          }
+        }
+      }
+
+      // Recalculate whenever the widget changes size
+
+      const resizeObserver = new ResizeObserver(balanceGrid);
+      resizeObserver.observe(grid);
+
+      // Recalculate when gigs are added or removed
+
+      const mutationObserver = new MutationObserver(balanceGrid);
+
+      mutationObserver.observe(grid, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['hidden']
+      });
+
+      balanceGrid();
+
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded',
+      initialiseGigGrids
+    );
+  } else {
+    initialiseGigGrids();
+  }
+
+})();
+</script>
